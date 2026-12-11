@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뜨개 발자국</title>
+<meta name="description" content="실, 도구, 부자재 정보와 뜨개 영상, 계산기, 모임 공지와 작품 자랑을 한곳에 모은 뜨개 모임 홈페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vst"/></svg><span id="siteName">뜨개 발자국</span></a>
+  <nav class="nav scroll" id="nav">
+    <a href="#home" data-v="home">홈</a>
+    <a href="#yarn" data-v="yarn">실 &amp; 작품</a>
+    <a href="#tools" data-v="tools">뜨개 도구</a>
+    <a href="#notions" data-v="notions">부자재 &amp; 단추</a>
+    <a href="#community" data-v="community">작품 &amp; 소통</a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="vst" viewBox="0 0 24 24"><ellipse cx="7.6" cy="11" rx="4.3" ry="9" transform="rotate(-28 7.6 11)"/><ellipse cx="16.4" cy="11" rx="4.3" ry="9" transform="rotate(28 16.4 11)"/></symbol>
+  </defs>
+</svg>
+
+<main id="app">
+  <!-- 홈 -->
+  <section class="view" id="v-home">
+    <div class="hero band">
+      <div class="hero-txt">
+        <h1 id="heroTitle">뜨개 발자국</h1>
+        <p class="lead" id="tagline">실 한 올, 코 하나씩 남기는 우리들의 뜨개 기록</p>
+        <div class="hero-btns">
+          <a class="btn" href="#yarn">실 정보 보기</a>
+          <a class="btn ghost" href="#community-meet">모임 공지 보기</a>
+        </div>
+      </div>
+      <div class="hero-pic"><svg id="knitChart" role="img" aria-label="겉뜨기 코로 짠 발자국 무늬"></svg></div>
+    </div>
+    <div class="band grid2">
+      <div>
+        <h2>공지사항</h2>
+        <ul class="notice" id="homeNotice"><li class="muted">불러오는 중…</li></ul>
+      </div>
+      <div>
+        <h2>모임 소개</h2>
+        <p id="intro" class="muted">불러오는 중…</p>
+        <h3>이용 규칙</h3>
+        <ol id="rules" class="rules"></ol>
+        <p id="contact" class="muted small"></p>
+      </div>
+    </div>
+    <div class="band alt">
+      <div class="row-head"><h2>다가오는 모임 &amp; 함께 뜨기</h2><a href="#community-meet">전체 보기</a></div>
+      <div class="cards" id="homeMeet"></div>
+    </div>
+    <div class="band">
+      <div class="row-head"><h2>새로 올라온 작품</h2><a href="#community-gallery">갤러리 가기</a></div>
+      <div class="gallery" id="homeGallery"></div>
+    </div>
+    <div class="band alt">
+      <div class="row-head"><h2>지금 많이 보는 뜨개 영상</h2><a href="#yarn-videos">영상 더 보기</a></div>
+      <div class="vids" id="homeVideos"></div>
+    </div>
+    <div class="band">
+      <div class="row-head"><h2>나눔 &amp; 장터 새 글</h2><a href="#community-market">장터 가기</a></div>
+      <div class="cards" id="homeMarket"></div>
+    </div>
+  </section>
+
+  <!-- 1. 실 & 작품 -->
+  <section class="view" id="v-yarn">
+    <div class="band head-band">
+      <h1>실 &amp; 작품 정보 모음</h1>
+      <p class="lead">실 카드와 도안, 기법 영상, 용어 사전, 실 양 계산기를 한곳에 모았어요.</p>
+      <div class="tabs scroll" data-group="yarn">
+        <button data-t="yarn">실</button><button data-t="patterns">작품 &amp; 도안</button><button data-t="videos">뜨개 영상</button><button data-t="terms">기법 &amp; 용어 사전</button><button data-t="calc">실 양 계산기</button>
+      </div>
+    </div>
+    <div class="band pane" data-p="yarn-yarn">
+      <div class="filters"><input type="search" placeholder="실 이름, 소재, 굵기 검색" data-search="yarn"><div class="chips" id="chipYarn"></div></div>
+      <div class="cards" id="listYarn"></div>
+    </div>
+    <div class="band pane" data-p="yarn-patterns">
+      <div class="filters"><input type="search" placeholder="작품 이름, 종류 검색" data-search="patterns"><div class="chips" id="chipPat"></div></div>
+      <div class="cards" id="listPat"></div>
+    </div>
+    <div class="band pane" data-p="yarn-videos">
+      <h2>운영진 추천 영상</h2>
+      <div class="vids" id="pickVideos"></div>
+      <div class="row-head"><h2>유튜브 인기 영상</h2><span class="muted small" id="popInfo"></span></div>
+      <div class="chips" id="chipPop"></div>
+      <div class="vids" id="popVideos"></div>
+      <button class="btn ghost more" id="popMore">더 보기</button>
+    </div>
+    <div class="band pane" data-p="yarn-terms">
+      <div class="filters"><input type="search" placeholder="용어, 영어, 약어 검색 (예: k2tog, 안뜨기)" data-search="terms"><div class="chips" id="chipTerm"></div></div>
+      <div class="scroll"><table class="tbl stack" id="tblTerms"></table></div>
+    </div>
+    <div class="band pane" data-p="yarn-calc">
+      <div class="calc-grid">
+        <form class="calc" id="calcYarnA">
+          <h2>작품별 실 양 어림하기</h2>
+          <label>작품<select name="item"></select></label>
+          <label>실 굵기<select name="w"></select></label>
+          <label>실 한 볼 길이 (m)<input name="ball" type="number" inputmode="decimal" value="100" min="1"></label>
+          <div class="result" id="resYarnA"></div>
+          <p class="muted small">성인 보통 크기 기준의 대략적인 값이에요. 도안에 실 양이 적혀 있다면 도안을 따르세요.</p>
+        </form>
+        <form class="calc" id="calcYarnB">
+          <h2>스와치로 정확하게 계산하기</h2>
+          <div class="two"><label>스와치 가로 (cm)<input name="sw" type="number" inputmode="decimal" value="15"></label><label>스와치 세로 (cm)<input name="sh" type="number" inputmode="decimal" value="15"></label></div>
+          <label>스와치 무게 (g)<input name="sg" type="number" inputmode="decimal" value="12"></label>
+          <label>작품 전체 면적 (가로 × 세로 cm를 모두 더한 값, ㎠)<input name="area" type="number" inputmode="decimal" value="6000"></label>
+          <label>실 한 볼 무게 (g)<input name="bg" type="number" inputmode="decimal" value="50"></label>
+          <div class="result" id="resYarnB"></div>
+          <p class="muted small">스와치 무게 × (작품 면적 ÷ 스와치 면적)에 여유분 10%를 더했어요. 스웨터는 앞판, 뒤판, 소매 두 장의 면적을 모두 더해 넣으세요.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 도구 -->
+  <section class="view" id="v-tools">
+    <div class="band head-band">
+      <h1>뜨개 도구 정보 모음</h1>
+      <p class="lead">바늘과 보조 도구를 비교하고, 호수를 환산하고, 게이지와 코 수를 계산해요.</p>
+      <div class="tabs scroll" data-group="tools">
+        <button data-t="list">바늘 &amp; 도구</button><button data-t="size">호수 환산표</button><button data-t="start">입문 체크리스트</button><button data-t="calc">게이지 &amp; 코 계산기</button>
+      </div>
+    </div>
+    <div class="band pane" data-p="tools-list">
+      <div class="filters"><input type="search" placeholder="도구 이름, 재질 검색" data-search="tools"><div class="chips" id="chipTool"></div></div>
+      <div class="cards" id="listTool"></div>
+    </div>
+    <div class="band pane" data-p="tools-size">
+      <div class="chips" id="chipSize"></div>
+      <div class="scroll"><table class="tbl num" id="tblSize"></table></div>
+    </div>
+    <div class="band pane" data-p="tools-start">
+      <p class="muted">체크한 항목은 이 기기에만 기억돼요.</p>
+      <div class="checks" id="startList"></div>
+    </div>
+    <div class="band pane" data-p="tools-calc">
+      <div class="calc-grid">
+        <form class="calc" id="calcGauge">
+          <h2>원하는 크기에 필요한 코와 단</h2>
+          <div class="two"><label>10cm 안의 코 수<input name="st" type="number" inputmode="decimal" value="22"></label><label>10cm 안의 단 수<input name="rw" type="number" inputmode="decimal" value="30"></label></div>
+          <div class="two"><label>원하는 가로 (cm)<input name="w" type="number" inputmode="decimal" value="50"></label><label>원하는 세로 (cm)<input name="h" type="number" inputmode="decimal" value="60"></label></div>
+          <div class="result" id="resGauge"></div>
+        </form>
+        <form class="calc" id="calcConv">
+          <h2>도안 게이지와 내 게이지가 다를 때</h2>
+          <div class="two"><label>도안의 10cm 코 수<input name="pg" type="number" inputmode="decimal" value="20"></label><label>내 10cm 코 수<input name="mg" type="number" inputmode="decimal" value="22"></label></div>
+          <label>도안에 적힌 코 수<input name="n" type="number" inputmode="decimal" value="100"></label>
+          <div class="result" id="resConv"></div>
+        </form>
+        <form class="calc" id="calcEven">
+          <h2>한 단에서 코 늘림 &amp; 줄임 고르게 나누기</h2>
+          <label>지금 코 수<input name="s" type="number" inputmode="numeric" value="96"></label>
+          <div class="two"><label>늘리거나 줄일 코 수<input name="n" type="number" inputmode="numeric" value="8"></label><label>방법<select name="m"><option value="inc">늘림</option><option value="dec">줄임</option></select></label></div>
+          <div class="result" id="resEven"></div>
+        </form>
+        <form class="calc" id="calcRows">
+          <h2>여러 단에 걸쳐 늘림 &amp; 줄임 나누기</h2>
+          <div class="two"><label>모양을 낼 단 수<input name="r" type="number" inputmode="numeric" value="80"></label><label>늘리거나 줄일 횟수<input name="n" type="number" inputmode="numeric" value="12"></label></div>
+          <div class="result" id="resRows"></div>
+          <p class="muted small">소매처럼 양쪽에서 한 번에 1코씩 늘린다면, 늘릴 코 수의 절반을 횟수로 넣으세요.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 부자재 -->
+  <section class="view" id="v-notions">
+    <div class="band head-band">
+      <h1>부자재 &amp; 단추 정보 모음</h1>
+      <p class="lead">단추, 지퍼, 라벨, 손잡이, 인형 재료까지. 단추구멍 크기도 계산해 보세요.</p>
+      <div class="tabs scroll" data-group="notions">
+        <button data-t="list">부자재 목록</button><button data-t="button">단추구멍 맞추기</button>
+      </div>
+    </div>
+    <div class="band pane" data-p="notions-list">
+      <div class="filters"><input type="search" placeholder="부자재 이름, 종류 검색" data-search="notions"><div class="chips" id="chipNot"></div></div>
+      <div class="cards" id="listNot"></div>
+    </div>
+    <div class="band pane" data-p="notions-button">
+      <div class="calc-grid">
+        <form class="calc" id="calcBtn">
+          <h2>단추구멍은 몇 코로?</h2>
+          <div class="two"><label>단추 지름 (mm)<input name="d" type="number" inputmode="decimal" value="15"></label><label>10cm 안의 코 수<input name="st" type="number" inputmode="decimal" value="22"></label></div>
+          <div class="result" id="resBtn"></div>
+        </form>
+        <div class="calc tips">
+          <h2>단추 고르기 팁</h2>
+          <ul>
+            <li>니트는 늘어나기 때문에 단추구멍은 단추 지름보다 살짝 작게 만들어요.</li>
+            <li>가는 실 카디건은 11~15mm, 굵은 실 코트나 카디건은 20mm 이상이 잘 어울려요.</li>
+            <li>무거운 단추는 앞섶을 늘어지게 하니, 안쪽에 작은 받침 단추를 함께 달면 좋아요.</li>
+            <li>단추를 먼저 사고 단추구멍을 뜨면 실패가 적어요.</li>
+          </ul>
+          <a class="yt-search" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%EB%8C%80%EB%B0%94%EB%8A%98+%EB%8B%A8%EC%B6%94%EA%B5%AC%EB%A9%8D+%EB%A7%8C%EB%93%A4%EA%B8%B0">유튜브에서 단추구멍 뜨는 법 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 작품 & 소통 -->
+  <section class="view" id="v-community">
+    <div class="band head-band">
+      <h1>내 작품 &amp; 소통 창구</h1>
+      <p class="lead">누구나 글을 올릴 수 있어요. 모임 공지는 지역 대표가 아니어도 괜찮아요.</p>
+      <div class="tabs scroll" data-group="community">
+        <button data-t="gallery">작품 갤러리</button><button data-t="meet">모임 &amp; 함께 뜨기</button><button data-t="qna">질문 게시판</button><button data-t="market">나눔 &amp; 중고장터</button><button data-t="stash">내 보관함</button>
+      </div>
+    </div>
+    <div class="band pane" data-p="community-gallery">
+      <div class="row-head"><div class="chips" id="chipGal"></div><a class="btn write" data-board="작품자랑">작품 올리기</a></div>
+      <div class="gallery" id="listGal"></div>
+    </div>
+    <div class="band pane" data-p="community-meet">
+      <div class="row-head"><div class="chips" id="chipMeet"></div><span class="btns"><a class="btn write" data-board="모임공지">모임 공지 올리기</a><a class="btn ghost write" data-board="함께뜨기">함께 뜨기 열기</a></span></div>
+      <div class="posts" id="listMeet"></div>
+    </div>
+    <div class="band pane" data-p="community-qna">
+      <div class="row-head"><input type="search" placeholder="질문 검색" data-search="qna"><a class="btn write" data-board="질문">질문하기</a></div>
+      <div class="posts" id="listQna"></div>
+    </div>
+    <div class="band pane" data-p="community-market">
+      <div class="row-head"><div class="chips" id="chipMkt"></div><a class="btn write" data-board="나눔장터">나눔 &amp; 판매 글 쓰기</a></div>
+      <p class="muted small">거래는 당사자끼리 책임져요. 전화번호 같은 개인정보 대신 오픈채팅 링크를 남겨 주세요.</p>
+      <div class="posts" id="listMkt"></div>
+    </div>
+    <div class="band pane" data-p="community-stash">
+      <div class="row-head"><input type="search" placeholder="닉네임으로 찾기" data-search="stash"><a class="btn write" data-board="내보관함">내 실 &amp; 바늘 등록</a></div>
+      <div class="stash" id="listStash"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot band">
+  <p>실, 도구, 부자재 정보는 운영진이 구글 시트에서 정기적으로 업데이트해요. 글은 올린 뒤 1~2분 안에 보여요.</p>
+  <p class="small muted" id="loadState"></p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="close" id="modalClose" aria-label="닫기">×</button>
+    <div class="frame" id="modalFrame"></div>
+    <p id="modalTitle"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
