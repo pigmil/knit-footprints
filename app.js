@@ -67,6 +67,21 @@ function photo(u){
   if(/\.(jpe?g|png|webp|gif)(\?|$)/i.test(u)||/googleusercontent\.com|i\.imgur\.com|pstatic\.net/.test(u)) return u;
   return '';
 }
+function media(u){
+  u=safeUrl(u); if(!u) return null;
+  const y=ytId(u); if(y&&/youtu/.test(u)) return {t:'yt',id:y,u};
+  const ig=u.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]+)/); if(ig) return {t:'ig',src:`https://www.instagram.com/p/${ig[1]}/embed`,u};
+  const im=photo(u); if(im) return {t:'img',src:im,u};
+  return {t:'link',u};
+}
+const mediaOf=o=>media(o['사진·영상 링크']||o['사진 링크']);
+function mediaHtml(o){
+  const m=mediaOf(o); if(!m) return '';
+  if(m.t==='yt') return `<div class="mini-vids" style="max-width:420px;margin-top:8px">${vidCard(m.id,o['제목'],'유튜브에서 재생')}</div>`;
+  if(m.t==='ig') return `<iframe class="embed" loading="lazy" src="${esc(m.src)}" title="인스타그램 게시물"></iframe><div>${linkOut(m.u,'인스타그램에서 보기')}</div>`;
+  if(m.t==='img') return `<img class="ph" loading="lazy" src="${esc(m.src)}" alt="">`;
+  return linkOut(m.u,'사진 보러 가기');
+}
 const kv = (o,keys) => `<dl class="kv">${keys.filter(k=>o[k]).map(k=>`<dt>${esc(k)}</dt><dd>${esc(o[k])}</dd>`).join('')}</dl>`;
 const empty = msg => `<div class="empty">${esc(msg)}</div>`;
 function linkOut(u,label){u=safeUrl(u);return u?`<a class="yt-search" target="_blank" rel="noopener" href="${esc(u)}">${esc(label)}</a>`:''}
@@ -220,7 +235,6 @@ function formUrl(board,target){
   return u;
 }
 function postHtml(o,withReplies=true){
-  const img=photo(o['사진 링크']);
   const reps=withReplies?posts().filter(r=>r['게시판']==='답글'&&String(r['답글 대상 글번호']).replace(/\D/g,'')===String(o.no)):[];
   const meta=[o['모임 일시']&&'일시 '+o['모임 일시'],o['모임 장소']&&'장소 '+o['모임 장소'],o['진행 상태'],o['가격·거래 방법'],o['사용한 실·도구·부자재']&&'사용 재료 '+o['사용한 실·도구·부자재']].filter(Boolean);
   return `<article class="post" id="post-${o.no}">
@@ -228,14 +242,17 @@ function postHtml(o,withReplies=true){
     <h3>${esc(o['제목'])}</h3>
     ${meta.length?`<div class="meta">${meta.map(m=>`<span class="tag">${esc(m)}</span>`).join('')}</div>`:''}
     <div class="body">${esc(o['내용'])}</div>
-    ${img?`<img class="ph" loading="lazy" src="${esc(img)}" alt="">`:linkOut(o['사진 링크'],'사진 보기')}
+    ${mediaHtml(o)}
     ${o['연락 방법']?`<p class="small">연락: ${safeUrl(o['연락 방법'])?linkOut(o['연락 방법'],o['연락 방법']):esc(o['연락 방법'])}</p>`:''}
     ${withReplies?`<div class="replies">${reps.map(r=>`<div class="reply"><b>${esc(r['닉네임'])}</b>${esc(r['내용'])}</div>`).join('')}
       ${formUrl('답글',o.no)?`<a class="linkbtn" target="_blank" rel="noopener" href="${esc(formUrl('답글',o.no))}">답글 쓰기${reps.length?` (${reps.length})`:''}</a>`:''}</div>`:''}
   </article>`;
 }
-const galCard=o=>{const img=photo(o['사진 링크']);return `<a class="gcard" href="#community-gallery" data-post="${o.no}">
-  <div class="img">${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(o['제목'])}">`:`<svg viewBox="0 0 24 24"><use href="#vst"/></svg>`}</div>
+const galCard=o=>{const m=mediaOf(o);
+  const pic=m&&m.t==='yt'?`<img loading="lazy" src="https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg" alt="${esc(o['제목'])}">`
+    :m&&m.t==='img'?`<img loading="lazy" src="${esc(m.src)}" alt="${esc(o['제목'])}">`
+    :`<span class="ph-ic"><svg viewBox="0 0 48 48"><use href="#yarn"/></svg><span class="badge">${m&&m.t==='ig'?'인스타그램 게시물':m?'링크 보기':'사진 없음'}</span></span>`;
+  return `<a class="gcard" href="#community-gallery" data-post="${o.no}"><div class="img">${pic}</div>
   <div class="txt"><b>${esc(o['제목'])}</b><span class="small muted">${esc(o['닉네임'])}${o['진행 상태']?' · '+esc(o['진행 상태']):''}</span></div></a>`};
 function renderCommunity(){
   const gal=byBoard('작품자랑');
@@ -256,9 +273,12 @@ function renderCommunity(){
   const who=[...new Set(st.map(o=>o['닉네임']))];
   $('#listStash').innerHTML=who.length?who.map(n=>`<article class="card"><h3>${esc(n)}님의 보관함</h3>${st.filter(o=>o['닉네임']===n).map(o=>`<div><b>${esc(o['제목'])}</b><div class="body small">${esc(o['내용'])}</div></div>`).join('')}</article>`).join(''):empty('보관함에 등록된 실과 바늘이 없어요.');
   // 글쓰기 버튼
-  $$('.write').forEach(a=>{const u=formUrl(a.dataset.board);if(u){a.href=u;a.target='_blank';a.rel='noopener';a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='운영자가 아직 글쓰기 폼을 연결하지 않았어요'}});
+  let missing=false;
+  $$('.write').forEach(a=>{const u=formUrl(a.dataset.board);if(u){a.href=u;a.target='_blank';a.rel='noopener';a.removeAttribute('aria-disabled')}else{missing=true;a.href='#';a.removeAttribute('target');a.setAttribute('aria-disabled','true')}});
+  $('#setupNote').hidden=!missing;
 }
 document.addEventListener('click',e=>{
+  const w=e.target.closest('.write[aria-disabled=true]'); if(w){e.preventDefault();const n=$('#setupNote');n.hidden=false;n.scrollIntoView({block:'center'});return}
   const g=e.target.closest('[data-post]'); if(g){e.preventDefault();F.galOpen=g.dataset.post;render();$('#listGal').scrollIntoView({block:'start'});return}
   if(e.target.closest('[data-close-post]')){F.galOpen=null;render()}
 });
@@ -289,7 +309,7 @@ function renderHome(){
   const C=26,R=foot.length,sz=24,dots='.,.';
   let s='';
   foot.forEach((row,y)=>[...row].forEach((ch,x)=>{
-    const on=ch==='#'; const fill=on?((x+y)%5===0?'#ffd2bf':'#ff8a5c'):((x*7+y*3)%11===0?'#8e4a7c':'#7d3b6b');
+    const on=ch==='#'; const fill=on?((x+y)%5===0?'#ffcfb3':'#f6a5b3'):((x*7+y*3)%11===0?'#cdb8ee':'#dccdf5');
     s+=`<use href="#vst" x="${x*sz}" y="${y*sz*0.86}" width="${sz}" height="${sz}" fill="${fill}"/>`;
   }));
   const svg=$('#knitChart'); svg.setAttribute('viewBox',`0 0 ${C*sz} ${R*sz*0.86+sz*0.2}`); svg.innerHTML=s;

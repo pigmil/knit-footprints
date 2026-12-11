@@ -33,7 +33,7 @@ function 처음설정() {
     form.addParagraphTextItem().setTitle('내용').setRequired(true);
     form.addTextItem().setTitle('모임 일시').setHelpText('모임공지, 함께뜨기만. 예: 12월 20일(토) 오후 2시');
     form.addTextItem().setTitle('모임 장소').setHelpText('모임공지만. 예: 합정역 ○○카페');
-    form.addTextItem().setTitle('사진 링크').setHelpText('선택. 구글 드라이브(링크 공개)나 이미지 주소를 붙여 주세요.');
+    form.addTextItem().setTitle('사진·영상 링크').setHelpText('작품 사진은 인스타그램 게시물이나 유튜브 영상으로 올린 뒤 그 주소를 붙여 주세요. 구글 드라이브 공유 링크(링크가 있는 모든 사용자)도 돼요.');
     form.addTextItem().setTitle('사용한 실·도구·부자재').setHelpText('작품자랑, 함께뜨기. 예: 메리노 DK 3볼, 4.5mm 줄바늘');
     form.addListItem().setTitle('진행 상태')
       .setChoiceValues(['진행 중', '완성', '모집 중', '마감', '판매 중', '나눔 중', '거래 완료']);
